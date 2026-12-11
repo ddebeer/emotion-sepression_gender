@@ -10,7 +10,7 @@ The preregistration form can be found on OSF via this link: https://osf.io/84uqe
 
 The raw data from each study included in our analysis is part of the EMOTE data base (Kalokerinos, et al., 2026). Although the raw .csv files for each individual study are not included on this github repository, they can be obtained by sending a request to the maintainers of the EMOTE database. The following link can be used to request data: <https://emotedatabase.com/requestid/LX5RQSRPFX>
 
-To reproduce our results, store the raw data in the `Data-raw` folder within this project, and run the code step by step.
+To reproduce the results, store the raw data in the `Data-raw` folder within this project, and run the code step by step.
 
 
 
@@ -33,13 +33,13 @@ Each folder contains the code and some results for a specific step in the data a
 ### 01_proprocess-data
 
 
-The folder `01_preprocess-data` contains several R-scripts that were used to preprocess the data. Because each included study used different variable names, coding schemes, ... separate preprocessing files were created for each study. The study specific preprocessing R script start with `99_`. For each study, the scripts results in saving three data files (with .RDS extension): 
+The folder `01_preprocess-data` contains the R-scripts that were used to preprocess the data. Because each included study used different variable names, coding schemes, ... separate preprocessing files were created for each study. The study specific preprocessing R-scripts have a name with prefix `99_`. Each preprocessing R script results in saving three data files (with .RDS extension) at different locations. The three saved data files are: 
 
 - a file with the beep-level-data, saved in the folder `Data/beep-level-data/`
 
 - a file with the person-level-data, saved in the folder `Data/person-level-data/` beep-level measures are aggregated per person, by computed the average value across all beeps with a response.
 
-- a file with descriptes and computed scale statistics (Crohnbach's alpha, ...),  saved in the folder `Data/descriptives/`
+- a file with descriptives and computed scale statistics (Chrohnbach's alpha, ...),  saved in the folder `Data/descriptives/`
 
 
 In addition to `99_` the main R scripts are: 

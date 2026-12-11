@@ -94,7 +94,7 @@ out <- out[, c("Age", "Negative.affect", "male_female", "se", "CI", "nht_p", "to
 
 out <- cbind(Model = c(2, 6, 11), out)
 
-knitr::kable(out, col.names = c("Model", "Age", "Negative Affect", "Gender (m - f)", "SE", "95% CI", "p-value", "TOST p-values"), digits = 3)
+knitr::kable(out, col.names = c("Model", "Age", "Negative Affect", "Gender (m-f)", "SE", "95% CI", "p-value", "TOST p-values"), digits = 3)
 ```
 
 For each of the three approaches, the best fitting model indicates that there is evidence for gender difference in the reported emotion suppression, and no evidence for gender equivalence.
