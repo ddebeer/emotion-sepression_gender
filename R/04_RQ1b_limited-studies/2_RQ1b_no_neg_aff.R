@@ -106,92 +106,11 @@ performance::check_model(fit_er_b_2)
 
 
 ### do tost ----
-# setting the SESOI
-
-# overall gender difference in Gross & John (2003) and in Rogier (2019)
-men <- c(3.64, 3.70)
-women <- c(3.14, 3.18)
-# transform to [0-1]-scale
-diff <- ((men - women)) / 6
-# take half and average over two studies
-sesoi <- mean(diff / 2)
-
 TOST_er_b <- do_TOST(fit_er_b_2, covar = "female_pd",  sesoi = sesoi, type = "beta")
 
 knitr::kable(TOST_er_b, digits = 4)
 
 saveRDS(TOST_er_b, "R/04_RQ1b_limited-studies/reported_models/TOST_er_b_no_neg_aff.RDS")
-
-
-
-
-
-
-
-
-#*****************************************************************************#
-
-
-
-
-# RQ1 b - Gaussian model ----
-
-## using female dummy (0 - 1) ----
-
-### model selection ----
-# random structure from complex to intercept only
-fit_er_all <- lmer(er ~ 1 + female_sd + female_pd +
-                            age_sd + age_pd +
-                            (1 + female_pd + age_pd | study),
-                          data = data)
-
-fit_er_age <- lmer(er ~ 1 + female_sd + female_pd +
-                     age_sd + age_pd +
-                     (1 + age_pd | study),
-                   data = data)
-
-fit_er_female <- lmer(er ~ 1 + female_sd + female_pd +
-                        age_sd + age_pd +
-                        (1 + female_pd | study),
-                      data = data)
-
-fit_er <- lmer(er ~ 1 + female_sd + female_pd +
-                 age_sd + age_pd +
-                 (1 | study),
-               data = data)
-
-# compare fit of models
-anova_er <- anova(fit_er, fit_er_female, fit_er_age,
-                  fit_er_all)
-knitr::kable(anova_er)
-
-# => model with random intercept provides best fit (AIC)
-
-### diagnostic checks ----
-performance::check_model(fit_er)
-
-
-
-### do tost ----
-# setting the SESOI
-
-# overall gender difference in Gross & John (2003) and in Rogier (2019)
-men <- c(3.64, 3.70)
-women <- c(3.14, 3.18)
-# transform to [0-1]-scale
-diff <- ((men - women)) / 6
-# take half and average over two studies
-sesoi <- mean(diff / 2)
-
-
-knitr::kable(do_TOST(fit_er, covar = "female_pd", sesoi = sesoi, type = "gauss"), digits = 4)
-
-
-
-
-
-
-
 
 
 

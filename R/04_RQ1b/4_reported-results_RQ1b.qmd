@@ -69,7 +69,7 @@ The best fitting model is the model with random structure G form the third appro
 
 ## Testing the effects
 
-Within each approach, the best fitting model (i.e., the lowest AIC) is used to test the expected marginal gender difference for the average reported daily emotion suppression. First, a traditional two-sided null-hypothesis test (NHT) is computed as a mean to quantify the evidence that there is a gender difference. Second, an equivalence test approach: Two-One-Sided-Tests (TOST), is used as a mean to quantify the evidence that there is no gender difference. the equivalence bounds around zero, we defined the smallest effect size of interest as the average of the reported gender differences in suppression scores as reported by @gross2003individual and @rogier2019emotional.
+Within each approach, the best fitting model (i.e., the lowest AIC) is used to test the expected marginal gender difference for the average reported daily emotion suppression. First, a traditional two-sided null-hypothesis test (NHT) is computed as a mean to quantify the evidence that there is a gender difference. Second, an equivalence test approach: Two-One-Sided-Tests (TOST), is used as a mean to quantify the evidence that there is no gender difference. the equivalence bounds around zero, we defined the smallest effect size of interest as 50 percent of the average of the reported gender differences in suppression scores as reported by @gross2003individual and @rogier2019emotional.
 
 The table gives the estimated gender difference, the standard error of the difference and the 95% confidence interval. In addition, the $p$-values of the NHT and TOST are given.
 

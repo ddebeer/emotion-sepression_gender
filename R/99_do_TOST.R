@@ -1,3 +1,16 @@
+# setting the SESOI
+
+# overall gender difference in Gross & John (2003) and in Rogier (2019)
+men <- c(3.64, 3.70)
+women <- c(3.14, 3.18)
+# transform to [0-1]-scale
+diff <- ((men - women)) / 6
+# take half and average over two studies
+sesoi <- mean(diff / 2)
+
+
+
+# function to execute the TOST
 do_TOST <- function(fit, covar, sesoi, type = c("gauss", "beta")) {
   # create formula
   form <- as.formula(paste0("~ ", covar))

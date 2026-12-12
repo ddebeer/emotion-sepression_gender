@@ -105,16 +105,6 @@ performance::check_model(fit_erq_b_2)
 
 
 ### do tost ----
-# setting the SESOI
-
-# overall gender difference in Gross & John (2003) and in Rogier (2019)
-men <- c(3.64, 3.70)
-women <- c(3.14, 3.18)
-# transform to [0-1]-scale
-diff <- ((men - women)) / 6
-# take half and average over two studies
-sesoi <- mean(diff / 2)
-
 TOST_erq_b <- do_TOST(fit_erq_b_2, covar = "female_pd",  sesoi = sesoi, type = "beta")
 
 knitr::kable(TOST_erq_b, digits = 4)
