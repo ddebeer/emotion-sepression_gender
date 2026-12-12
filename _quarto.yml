@@ -1,2 +1,5 @@
 project:
   execute-dir: project
+
+bibliography: references.bib
+reference-section-title: References

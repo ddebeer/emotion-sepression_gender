@@ -56,3 +56,5 @@ Data/*
 !Data-raw/Codebook.csv
 
 /.quarto/
+
+**/*.quarto_ipynb
