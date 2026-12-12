@@ -18,7 +18,7 @@ library(dplyr, quietly = TRUE, warn.conflicts = FALSE)
 
 ```{r}
 #| tbl-cap: Sample Discriptives
-descr <- readRDS("../../Data/descriptives/descr0.RDS")
+descr <- readRDS("Data/descriptives/descr0.RDS")
 
 
 
@@ -41,7 +41,7 @@ The percentage of female was (`r round(female_pct, 1)`%), and of male (`r round(
 
 ```{r}
 #| tbl-cap: Sample Included in Analysis
-descr <- readRDS("../../Data/descriptives/descr.RDS")
+descr <- readRDS("Data/descriptives/descr.RDS")
 
 raw <- descr |> select(study, n, female, male, m_age, sd_age, min_age, max_age) |> 
   arrange(study) |> mutate(pct_female = female / n * 100)
@@ -62,7 +62,7 @@ knitr::kable(raw, digits = 1)
 
 ```{r}
 #| tbl-cap: Scale Reliabilities for Negative Affect (Omega Between and Within)
-omega <- readRDS("../../Data/descriptives/omega.RDS")
+omega <- readRDS("Data/descriptives/omega.RDS")
 o_within <- omega |> filter(label == "omega_within") |> pull(est) |> summary()
 o_between <- omega |> filter(label == "omega_between") |> pull(est) |> summary()
 
@@ -77,7 +77,7 @@ omega |> arrange(label, study) |> knitr::kable(digits = 3)
 
 ```{r}
 #| tbl-cap: Scale Reliabilities for Emotion Suppersion (ERQ or RESS)
-alpha <- readRDS("../../Data/descriptives/alpha.RDS")
+alpha <- readRDS("Data/descriptives/alpha.RDS")
 alpha |> arrange(study) |> 
   select(study, raw_alpha, scale) |> 
   knitr::kable(digits = 2)
