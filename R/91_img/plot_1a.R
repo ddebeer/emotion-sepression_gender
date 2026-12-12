@@ -1,4 +1,9 @@
-# library(dplyr, quietly = TRUE, warn.conflicts = FALSE)
+# install required packages
+if(!require("ggplot2")) install.packages("ggplot2")
+if(!require("ggthemes")) install.packages("ggthemes")
+
+
+# load required packages
 library(ggplot2)
 library(ggthemes)
 
@@ -7,6 +12,8 @@ data <- readRDS("Data/person-level-data.RDS")
 data$gender <- factor(ifelse(data$female_pd > 0, "Women", "Men"),
                       levels = c("Women", "Men"))
 
+
+# rename studies to fit on plot
 data$study_plot <- data$study
 data$study_plot[data$study_plot == "Goals, Emotions, Moods, and Strategies (GEMS) 2024"] <- "Goals, etc. (GEMS) 2024"
 data$study_plot[data$study_plot == "Assessing, Understanding, and Regulating Affect (AURA)"] <- "Assessing, etc. (AURA)"
