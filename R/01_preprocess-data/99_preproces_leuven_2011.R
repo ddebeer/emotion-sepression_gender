@@ -26,6 +26,7 @@ data <- data |> mutate(
     erq = (mean(c(ERQ_2_BL, ERQ_4_BL, ERQ_6_BL, ERQ_9_BL), na.rm = TRUE) - 1) / 6,
     neg_aff = mean(c(anger, sad, depr, anx), na.rm = TRUE)
   ) |>
+  filter(!is.na(age)) |>
   ungroup()
 
 
@@ -84,7 +85,9 @@ descriptives0 <- data_pp |> summarize(
 )
 
 descriptives <- data_pp |>
-  filter(gender != "other") |>  summarize(
+  filter(gender != "other") |>
+  filter(!is.na(age)) |>
+  summarize(
     n = n(),
     female = sum(gender == "female"),
     female_pct_no_other = female / n,
@@ -99,6 +102,7 @@ descriptives <- data_pp |>
 
 # transform after removing others
 data_pp <- data_pp |> filter(gender != "other") |>
+  filter(!is.na(age)) |>
   mutate (age_z = scale(age)[,1],
           age_m = mean(age),
           female_c = scale(female, scale = FALSE)[,1],
@@ -114,6 +118,7 @@ data <- data |>
          er, er_b, erq,
          anger, sad, depr, anx, neg_aff, UUID,
          Date_Local, Time_Local, study)|>
+  filter(!is.na(age)) |>
   filter(gender != "other",
          !is.na(er))
 

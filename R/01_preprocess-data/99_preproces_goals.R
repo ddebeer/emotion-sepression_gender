@@ -85,7 +85,9 @@ descriptives0 <- data_pp |> summarize(
 )
 
 descriptives <- data_pp |>
-  filter(gender != "other") |>  summarize(
+  filter(gender != "other") |>
+  filter(!is.na(age)) |>
+  summarize(
     n = n(),
     female = sum(gender == "female"),
     female_pct_no_other = female / n,
@@ -100,6 +102,7 @@ descriptives <- data_pp |>
 
 # transform after removing others
 data_pp <- data_pp |> filter(gender != "other") |>
+  filter(!is.na(age)) |>
   mutate (age_z = scale(age)[,1],
           age_m = mean(age),
           female_c = scale(female, scale = FALSE)[,1],
@@ -112,6 +115,7 @@ data_pp <- data_pp |> filter(gender != "other") |>
 # filter data
 data <- data |>
   filter(gender != "other")|>
+  filter(!is.na(age)) |>
   select(er, er_b,
          anger,
          sad,

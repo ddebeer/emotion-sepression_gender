@@ -106,6 +106,7 @@ data <- data |> mutate(
 
 # select relevant covariates + outcomes
 data <- data |> select(ppID, er_pm, erq, has_erq, study,
+                       type,
                        ends_with("_sd"),
                        ends_with("_pd"))
 
