@@ -126,8 +126,8 @@ This folder contains the code and the results for the analyses related to resear
 This folder contains the code to create the figures in the manuscript: 
 
 - [figure 1a](https://github.com/ddebeer/emotion-sepression_gender/blob/main/img/plot_trait.pdf)
-- [figure 1b][https://github.com/ddebeer/emotion-sepression_gender/blob/main/img/plot_daily.pdf]
-- [a forest plot to compare the estimated gender difference for trait vs average momentary emotion suppresion][https://github.com/ddebeer/emotion-sepression_gender/blob/main/img/forest-plot.pdf]
+- [figure 1b](https://github.com/ddebeer/emotion-sepression_gender/blob/main/img/plot_daily.pdf)
+- [a forest plot to compare the estimated gender difference for trait vs average momentary emotion suppresion](https://github.com/ddebeer/emotion-sepression_gender/blob/main/img/forest-plot.pdf)
 
 
 ## References
