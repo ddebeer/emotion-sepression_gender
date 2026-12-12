@@ -1,5 +1,4 @@
 # RQ1 b
-# RQ1 b
 
 # install required packages
 if(!require("lmerTest")) install.packages("lmerTest")

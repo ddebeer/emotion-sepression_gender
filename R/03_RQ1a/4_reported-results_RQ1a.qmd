@@ -13,13 +13,13 @@ echo: false
 
 To test Research Question 1a, three modeling approaches were executed. The approaches differed with respect to which fixed effects were included in the model (both for the location and the dispersion parameter).
 
-All approaches make use of a multi-level beta-regression approach. Because beta-regression cannot deal with exact 0 or exact 1 values, the [0-1] scale was transformed to a ]0-1[ scale. More specifically a [0.0005 – 0.9995] scale. The used transformation is: (0.0005 + x) / 1.001.
+All approaches make use of a multilevel beta-regression approach. Because beta-regression cannot deal with exact 0 or exact 1 values, the [0-1] scale was transformed to a ]0-1[ scale. More specifically a [0.0005 – 0.9995] scale. The used transformation is: (0.0005 + x) / 1.001.
 
 The linear regressor for the location and dispersion parameter were the same within a model, but different across approaches.
 
 The three approaches are: 
 
-1. fixed effects for both `age`, `negative affect`, and `female` (a gender based dummy variable). Hence, the gender differences in emotion suppression are tested, while controlling for age differences and differences in the average reported negative affect (both within and between studies) 
+1. fixed effects for `age`, `negative affect`, and `female` (a gender based dummy variable). Hence, the gender differences in emotion suppression are tested, while controlling for age differences and differences in the average reported negative affect (both within and between studies) 
 
 2. fixed effects for both `age` and `female` (a gender based dummy variable). Hence, the gender differences in emotion suppression are tested, while controlling for age differences (both within and between studies) 
 
@@ -63,13 +63,13 @@ knitr::kable(mod_comparison_table, row.names = FALSE, digits = 1)
 ```
 
 
-The best fitting model is the model with random structure B form the third approach. This model includes fixed effects for `age` and `negative affect`, and has only a random intercept for the location model and only a random intercept for the dispersion model.
+The best fitting model is the model with random structure B within the first approach. In addition to a fixed effect of `female`, this model includes fixed effects for `age` and `negative affect`, and has only a random intercept for the location model and only a random intercept for the dispersion model.
 
 
 
 ## Testing the effects
 
-Within each approach, the best fitting model (i.e., the lowest AIC) is used to test the expected marginal gender difference for reported trait emotion suppression. First, a traditional two-sided null-hypothesis test (NHT) is computed as a mean to quantify the evidence that there is a gender difference. Second, an equivalence test approach: Two-One-Sided-Tests (TOST), is used as a mean to quantify the evidence that there is no gender difference. the equivalence bounds around zero, we defined the smallest effect size of interest as the average of the reported gender differences in suppression scores as reported by Gross and John (2023) and Rogier and colleagues (2019).
+Within each approach, the best fitting model (i.e., the lowest AIC) is used to test the expected marginal gender difference for reported trait emotion suppression. First, a traditional two-sided null-hypothesis test (NHT) is computed as a mean to quantify the evidence that there is a gender difference. Second, an equivalence test approach: Two-One-Sided-Tests (TOST), is used as a mean to quantify the evidence that there is no gender difference. the equivalence bounds around zero, we defined the smallest effect size of interest as the average of the reported gender differences in suppression scores as reported by @gross2003individual and @rogier2019emotional.
 
 The table gives the estimated gender difference, the standard error of the difference and the 95% confidence interval. In addition, the $p$-values of the NHT and TOST are given.
 
