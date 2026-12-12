@@ -18,13 +18,22 @@ To reproduce the results, store the raw data in the `Data-raw` folder within thi
 
 In the folder `R` the following folders can be found: 
 
-- `01_preprocess-data`
+- `01_preprocess-data`: R-script related to preprocessing the data
 
-- `02_descriptives`
+- `02_descriptives`: R-scripts related to computing descriptives of each of the 11 studies
 
-- `03_RQ1a`
+- `03_RQ1a`: R-scripts & results related to analyses related to research question RQ1a (with person-level data from 8 studies)
 
-- `04_RQ1b`
+- `04_RQ1b`: R-scripts & results related to analyses related to research question RQ1b (with person-level data from all 11 studies)
+
+- `04_RQ1b_limited-studies`: R-scripts & results related to analyses related to research question RQ1b using only the data from studies in which the momentary measures of emotion suppression were NOT on a binary response scale (with person-level data from 9 studies)
+
+- `04_RQ1b_three-level`: R-scripts & results related to analyses related to research question RQ1b using only the data from studies in which the momentary measures of emotion suppression were NOT on a binary response scale, but without aggregating (with beep-level data from 9 studies)
+
+
+- `05_RQ2a`:
+
+- `91_img`: R-scripts used to create the figures in the manuscript 
 
 
 Each folder contains the code and some results for a specific step in the data analysis.
@@ -98,7 +107,21 @@ This folder contains the code and the results for the analyses related to resear
 This folder contains the code and the results for the analyses related to research question RQ1b. The results are found in [this .pdf document](https://github.com/ddebeer/emotion-sepression_gender/blob/main/R/04_RQ1b/4_reported-results_RQ1b.pdf)
 
 
+### 04_RQ1b_limited-studies
+
+This folder contains the code and the results for the analyses related to research question RQ1b. The results are found in [this .pdf document](https://github.com/ddebeer/emotion-sepression_gender/blob/main/R/04_RQ1b_limited-studies/4_reported-results_RQ1b.pdf)
+
+
+### 04_RQ1b_three-level
+
+This folder contains the code and the results for the analyses related to research question RQ1b. The results are found in [this .pdf document](https://github.com/ddebeer/emotion-sepression_gender/blob/main/R/04_RQ1b_three-level/4_reported-results_RQ1b.pdf)
+
+
 ### 05_RQ2a
+
+
+
+
 
 ## References
 
