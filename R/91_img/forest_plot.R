@@ -22,14 +22,16 @@ diffs_erq <- avg_comparisons(
   variables = "female_pd",
   by = "study",
   type = "response",
-  equivalence = sesoi * c(-1, 1)
+  equivalence = sesoi * c(-1, 1),
+  re.form = NA
 )
 
 diff_erq <- avg_comparisons(
   fit_erq,
   variables = "female_pd",
   type = "response",
-  equivalence = sesoi * c(-1, 1)
+  equivalence = sesoi * c(-1, 1),
+  re.form = NA
 )
 
 diffs_erq <- rbind(as.data.frame(diffs_erq)[, c(3:5, 8:10)],
@@ -46,14 +48,16 @@ diffs_er <- avg_comparisons(
   variables = "female_pd",
   by = "study",
   type = "response",
-  equivalence = sesoi * c(-1, 1)
+  equivalence = sesoi * c(-1, 1),
+  re.form = NA
 )
 
 diff_er <- avg_comparisons(
   fit_er,
   variables = "female_pd",
   type = "response",
-  equivalence = sesoi * c(-1, 1)
+  equivalence = sesoi * c(-1, 1),
+  re.form = NA
 )
 
 diffs_er <- rbind(as.data.frame(diffs_er)[, c(3:5, 8:10)],
