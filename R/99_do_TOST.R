@@ -27,20 +27,19 @@ do_TOST <- function(fit, covar, sesoi, type = c("gauss", "beta")) {
 
   # create upper and lower equivalence bound
   upper <- sesoi
-  lower <- - sesoi
 
 
 
   # compute upper and lower thresholds
-  if(type == "beta") {
+  if (type == "beta") {
     male <- summary(means)$emmean[1]
     female <- summary(means)$emmean[2]
     male_resp <- plogis(male)
     female_resp <- plogis(female)
 
     # upper and lower thresholds
-    upper <- male_resp + sesoi / 2
-    lower <- male_resp - sesoi / 2
+    upper <- male_resp + sesoi
+    lower <- male_resp - sesoi
 
     # transform to linear predictors in order to test
     upper <- qlogis(upper) - male
@@ -102,16 +101,22 @@ do_TOST <- function(fit, covar, sesoi, type = c("gauss", "beta")) {
 #    - one SD above the average
 
 do_TOST2 <- function(fit, covar, sesoi, type = c("gauss", "beta")) {
-  # create formula
-  form <- as.formula(paste0("~ ", covar, "| neg_aff_bd_lag"))
 
   # get expected means for males and females
-  means <- emmeans::emmeans(fit, specs = ~  female_pd | neg_aff_bd_lag,
-                            at = list(neg_aff_bd_lag = c(mean(data$neg_aff_bd_lag, na.rm = TRUE) +
-                                                           (-1:1) * sd(data$neg_aff_bd_lag, na.rm = TRUE))))
+  if (covar == "female_pd") {
+    means <- emmeans::emmeans(fit, specs = ~  female_pd | neg_aff_bd_lag,
+                              at = list(neg_aff_bd_lag = c(mean(data$neg_aff_bd_lag, na.rm = TRUE) +
+                                                             (-1:1) * sd(data$neg_aff_bd_lag, na.rm = TRUE))))
+  }
+
+  if (covar == "neg_aff_bd_lag") {
+    means <- emmeans::emmeans(fit, specs = ~  neg_aff_bd_lag | female_pd,
+                              at = list(neg_aff_bd_lag = c(mean(data$neg_aff_bd_lag, na.rm = TRUE) +
+                                                             (-1:1) * sd(data$neg_aff_bd_lag, na.rm = TRUE))))
+  }
 
   # compute contrast
-  contr <- emmeans::contrast(means, method = "pairwise")
+  contr <- pairs(means, by = "neg_aff_bd_lag")
 
   # get p-value and se
   p <- emmeans::test(contr)$p.value
@@ -119,20 +124,19 @@ do_TOST2 <- function(fit, covar, sesoi, type = c("gauss", "beta")) {
 
   # create upper and lower equivalence bound
   upper <- sesoi
-  lower <- - sesoi
-
+  lower <- -sesoi
 
 
   # compute upper and lower thresholds
-  if(type == "beta") {
-    male <- summary(means)$emmean[2 * (1:3) -1]
+  if (type == "beta") {
+    male <- summary(means)$emmean[2 * (1:3) - 1]
     female <- summary(means)$emmean[2 * (1:3)]
     male_resp <- plogis(male)
     female_resp <- plogis(female)
 
     # upper and lower thresholds
-    upper <- male_resp + sesoi / 2
-    lower <- male_resp - sesoi / 2
+    upper <- male_resp + sesoi
+    lower <- male_resp - sesoi
 
     # transform to linear predictors in order to test
     upper <- qlogis(upper) - male
@@ -186,5 +190,5 @@ do_TOST2 <- function(fit, covar, sesoi, type = c("gauss", "beta")) {
                     CI_upper = CI_upper,
                     p = p,
                     tost_sesoi = sesoi,
-                    tost_p =tost_p))
+                    tost_p = tost_p))
 }
