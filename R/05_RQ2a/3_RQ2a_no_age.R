@@ -81,7 +81,8 @@ fit_er_b <- glmmTMB(er_b ~ 1 + (female_sd + female_pd) *
 anova_er_b <- anova(fit_er_b, fit_er_b_female, fit_er_b_neg_aff, fit_er_b_all)
 knitr::kable(anova_er_b)
 
-# => model with random intercept and random slope for negative affect provides best fit
+# => model with random intercept and random slope for negative affect
+#     and female provides best fit
 
 
 
@@ -90,27 +91,14 @@ saveRDS(anova_er_b, "R/05_RQ2a/reported_models/anova_er_b_no_age.RDS")
 
 
 # check fixed effects;
-car::Anova(fit_er_b_neg_aff, type = "III")
+car::Anova(fit_er_b_all, type = "III")
 
-summary(fit_er_b_neg_aff)
+summary(fit_er_b_all)
 
 
 
 ### diagnostic checks ----
 performance::check_model(fit_er_b_neg_aff)
-
-
-
-### do tost ----
-# setting the SESOI
-
-# overall gender difference in Gross & John (2003) and in Rogier (2019)
-men <- c(3.64, 3.70)
-women <- c(3.14, 3.18)
-# transform to [0-1]-scale
-diff <- ((men - women)) / 6
-# take half and average over two studies
-sesoi <- mean(diff / 2)
 
 TOST_er_b <- do_TOST2(fit_er_b_all, covar = "female_pd",  sesoi = sesoi, type = "beta")
 
@@ -119,3 +107,4 @@ knitr::kable(TOST_er_b, digits = 4)
 saveRDS(TOST_er_b, "R/05_RQ2a/reported_models/TOST_er_b_no_age.RDS")
 
 
+saveRDS(fit_er_b_all, "R/05_RQ2a/reported_models/fit_er_b_no_age.RDS")

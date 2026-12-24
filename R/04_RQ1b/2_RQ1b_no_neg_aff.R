@@ -84,7 +84,7 @@ fit_er_b_2 <- glmmTMB(er_b ~ 1 + female_sd + female_pd +
 
 
 anova_er_b <- anova(fit_er_b, fit_er_b_female, fit_er_b_age,
-                    fit_er_b_all, fit_er_b_2)
+                    fit_er_b_2)
 knitr::kable(anova_er_b)
 
 # => evidence for random intercept and slope for dispersion
